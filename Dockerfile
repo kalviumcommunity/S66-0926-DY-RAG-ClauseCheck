@@ -7,6 +7,8 @@ COPY pyproject.toml requirements.txt ./
 COPY clausecheck/ clausecheck/
 COPY scripts/ scripts/
 COPY data/*.csv data/
+COPY index/ index/
+
 RUN pip install --no-cache-dir -e . -r requirements.txt sentence-transformers==6.2.0 \
     && chown -R app /app
 
