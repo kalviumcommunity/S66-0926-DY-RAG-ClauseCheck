@@ -6,12 +6,15 @@ ROOT = Path(__file__).resolve().parents[2]
 def test_dockerfile():
     text = (ROOT / "Dockerfile").read_text()
     assert "EXPOSE 7860" in text and "bootstrap.py" in text and "--factory" in text
+    assert "COPY --chown=app:app index/ /data/index/" in text
+    assert "${PORT:-7860}" in text
     assert ".env" not in text.replace(".env.example", "")
 
 
 def test_dockerignore_excludes_secrets_and_data():
     lines = {l.strip() for l in (ROOT / ".dockerignore").read_text().splitlines()}
-    assert {".env", "index/", "data/raw/"} <= lines
+    assert {".env", "data/raw/"} <= lines
+    assert "index/" not in lines
 
 
 def test_frontend_secrets_example_only():

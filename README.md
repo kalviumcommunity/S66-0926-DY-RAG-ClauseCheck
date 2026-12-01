@@ -283,7 +283,7 @@ the tests and a dry-run ingest on pull requests, and the `eval-smoke` job on pus
   generic error message.
 - About 1 in 30 answerable test questions is still declined by the model.
 - Thresholds and model choices were tuned on 40 labelled questions, a small sample.
-- A `Dockerfile` is included but has not been built or tested, and nothing is deployed.
+- A Render-ready `Dockerfile` is included, but it has not yet been image-built or deployed.
 
 ## Folder map
 
@@ -295,7 +295,7 @@ the tests and a dry-run ingest on pull requests, and the `eval-smoke` job on pus
 | `scripts/` | Corpus download, synthetic data, validation, bootstrap and usage report |
 | `eval/` | Labelled questions, evaluation runner and results |
 | `data/` | Corpus manifest and suppliers list; `raw/` and `uploads/` are git-ignored |
-| `index/` | SQLite database and vector store (created by the ingest, git-ignored) |
+| `index/` | Prebuilt SQLite database and Chroma vector store, bundled into the Docker image |
 | `tests/` | `unit/`, `integration/`, `api/`, `frontend/` and `e2e/` tests |
 | `notebooks/` | Exploration notebooks (outputs stripped by `nbstripout`) |
 | `docs/` | Requirements, planning, architecture, data and UX documents; start with the [team charter](docs/team-charter.md) and the [PRD](docs/requirements/PRD.md) |

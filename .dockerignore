@@ -1,7 +1,6 @@
 .env
 .git
 .venv
-index/
 data/raw/
 data/uploads/
 tests/
